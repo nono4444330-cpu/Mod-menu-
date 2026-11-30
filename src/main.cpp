@@ -6,6 +6,11 @@
 #include <Geode/modify/GameManager.hpp>
 #include <Geode/modify/GameStatsManager.hpp>
 
+#if __has_include(<Geode/ui/OverlayManager.hpp>)
+#include <Geode/ui/OverlayManager.hpp>
+#define MF_HAS_OVERLAY 1
+#endif
+
 using namespace geode::prelude;
 
 // ---------------------------------------------------------------------------
@@ -299,7 +304,13 @@ class $modify(FloatMenuLayer, MenuLayer) {
         if (!menu) {
             menu = FloatingMenu::create();
             if (menu) {
-                SceneManager::get()->keepAcrossScenes(menu);
+#ifdef MF_HAS_OVERLAY
+                OverlayManager::get()->addChild(menu, 10000);
+#else
+                if (auto notif = CCDirector::get()->getNotificationNode()) {
+                    notif->addChild(menu, 10000);
+                }
+#endif
             }
         }
         State::applySpeed();
