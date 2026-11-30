@@ -1,0 +1,14 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "*",
+		"android": "*",
+		"mac": "*",
+		"ios": "*"
+	},
+	"id": "usuario.menu-flotante",
+	"name": "Menu Flotante",
+	"version": "v1.0.0",
+	"developer": "usuario",
+	"description": "Boton flotante movible con Noclip, Speedhack, Hitbox, SaltaHack, CopyLevel e IconsUnlockedAll."
+}
